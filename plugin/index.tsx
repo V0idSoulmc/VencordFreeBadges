@@ -17,6 +17,7 @@ import {
 } from "@webpack/common";
 import type { BadgeEntry, VencordFreeBadgesCustomConnection, VencordFreeBadgesAvatarDecorationSetting, VencordFreeBadgesProfileEffectSetting, ShopAvatarDeco, ShopProfileEffect, VencordFreeBadgesNameplateSetting, ShopNameplate, UsernameSwapCtx, VencordFreeBadgesExportData } from "./types";
 import { BADGE_ASSETS_BASE, BADGE_ASSETS_FALLBACK, NITRO_TIERS, GIFTING_TIERS, FLAG_BADGE_IDS, unpatchFns, DISCORD_ICON_HASHES, HIDDEN_BADGE_STYLE_ID, TAB_ANIM_STYLE_ID, ModalTabs, DecorationSubTabs, DECORATION_BROWSE_LIMIT, COLLECTIBLE_TYPE_BUNDLE, SHOP_SEARCH_CACHE_MAX, SHOP_CACHE_VERSION, SHOP_PRODUCT_BATCH_SIZE, SHOP_ENRICH_CONCURRENCY, SHOP_PRELOAD_LIMIT, COLLECTIBLES_SHOP_CDN, COLLECTIBLES_ASSET_CDN, AVATAR_DECORATION_CDN, cardStyle, connectionRowStyle, sectionTitleStyle, MODAL_BODY_MAX_HEIGHT, BADGE_ALIAS_GROUPS } from "./constants";
+import { removeShareBar, showMyProfile } from "./share";
 
 let cachedOwnUserId = "";
 let cachedCustomJoinDate: Date | null = null;
@@ -4670,6 +4671,14 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
                     },
                 },
                 {
+                    text: "Show My Profile",
+                    variant: "secondary",
+                    onClick: () => {
+                        props.onClose();
+                        void showMyProfile();
+                    },
+                },
+                {
                     text: "Close",
                     variant: "primary",
                     onClick: props.onClose,
@@ -5480,6 +5489,7 @@ export default definePlugin({
     stop() {
         if (profileRefreshTimer) clearTimeout(profileRefreshTimer);
         closeBadgeManager();
+        removeShareBar();
         document.removeEventListener("keydown", handleKeyDown, true);
         document.getElementById(HIDDEN_BADGE_STYLE_ID)?.remove();
         document.getElementById(TAB_ANIM_STYLE_ID)?.remove();
