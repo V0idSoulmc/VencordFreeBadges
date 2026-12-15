@@ -1,124 +1,62 @@
-# VencordFreeBadges
+<div align="center">
 
-A [Vencord](https://github.com/Vendicated/Vencord) userplugin that customizes how **your own** profile looks visually.
+# ✨ VencordFreeBadges
 
-<p align="center">
-  <img src="./assets/prev.png" width="48%" alt="VencordFreeBadges manager" />
-  <img src="./assets/prev2.png" width="48%" alt="Profile preview" />
-</p>
+**Customize how your Discord profile looks, on your own screen.**
 
-## Features
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
+![Vencord](https://img.shields.io/badge/Vencord-userplugin-5865F2)
+![License](https://img.shields.io/badge/license-AGPL--3.0-green)
 
-- **Add / hide badges** — including Nitro tiers, boosts, and gifting badges
-- **Custom `@username`** — spoof your handle in profile, settings, and messages
-- **Member Since** — spoof your account join date (`YYYY-MM-DD`)
-- **Decorations** — avatar decorations, profile effects (banner tab), nameplates
-- **Connections** — rename, hide, or add fake linked accounts
+<img src="./assets/prev.png" width="48%" alt="Plugin manager"> <img src="./assets/prev2.png" width="48%" alt="Profile preview">
 
-## Requirements
+</div>
 
-- [Discord Desktop](https://discord.com/download)
-- Windows. `setup.bat` installs Git and Node.js if they are missing.
+> [!IMPORTANT]
+> Changes are **visual only**: nobody else sees them, and you don't get real badges.
+> Client mods are against Discord's Terms of Service. Use at your own risk.
 
-## Quick setup
+## 🎨 Features
 
-```bat
-setup.bat
-```
+| | Feature | What you can do |
+|---|---|---|
+| 🏅 | Badges | Hide yours or add cosmetic ones |
+| 👤 | Username | Display a custom `@username` |
+| 🖼️ | Decorations | Avatar, profile effect, nameplate |
+| 📅 | Member since | Change the displayed date |
+| 🔗 | Connections | Rename, hide or add accounts |
+| 📸 | Share | Screenshot your profile |
 
-Then **fully restart Discord** (tray icon too). Press **Ctrl+B** to open the tool.
+## 🚀 Install
 
-| Command | What it does |
+1. Install [Discord Desktop](https://discord.com/download).
+2. Download this repository and unzip it.
+3. Run `setup.bat` (it installs Git and Node.js if needed).
+4. Restart Discord completely, including the tray icon.
+5. Enable **VencordFreeBadges** in *Settings → Vencord → Plugins*.
+
+## ⌨️ Shortcuts
+
+| Keys | Action |
 |---|---|
-| `setup.bat` | Clone/update Vencord, build, patch Discord |
-| `setup.bat rebuild` | Copy plugin + rebuild only (no patch) |
-| `setup.bat inject` | Rebuild + patch Discord |
-| `setup.bat patch` | Patch Discord only (use after Discord updates) |
+| `Ctrl` + `B` | Open the plugin |
+| `Ctrl` + `Shift` + `S` | Capture, after **Show My Profile** |
 
-```bat
-set DISCORD_BRANCH=stable
-set DISCORD_LOCATION=C:\path\to\Discord
-set VENCORD_DIR=C:\path\to\Vencord
-set NOINJECT=1
-```
+Screenshots are copied to your clipboard and saved in **Pictures**.
 
-## FAQ / troubleshooting
+## 🛠️ Commands
 
-### Setup finished but Vencord is gone / Settings has no Vencord tab
-Discord updates replace `app.asar` and wipe the patch. Older auto-setup also called the official installer in a mode that reported **Success** without actually patching.
-
-Fix:
-1. Fully quit Discord (tray icon too)
-2. Run `setup.bat patch` (or `setup.bat inject` if you also changed the plugin)
-3. Reopen Discord — Settings should show a **Vencord** section
-
-`setup.bat` now patches Discord directly and **verifies** `_app.asar` + the stub before saying Done.
-
-### Setup stuck on “enabling pnpm via corepack…” / pnpm build failed
-Newer `setup.bat` installs Git, Node, and a current pnpm (v12+) itself. If an old window still hangs or says build failed:
-
-1. Close the window
-2. Re-download / update this folder so you have the latest `setup.bat`, `ensure-tools.ps1`, and `plugin\index.tsx`
-3. Run `setup.bat inject` again
-
-You are done only when you see **`Done!`** and get a `Press any key` prompt.
-
-If the build still fails after Discord/Vencord updates, the plugin may need a UI import update — open an issue with the full build error.
-
-### VencordFreeBadges opens but looks cut off
-Update + inject. The manager modal now uses a taller body so tabs and lists can show fully.
-
-### Banner decorations not working
-The **Banner** tab equips Discord **profile effects** (animated overlay), not a custom banner image.
-
-After this update, effects only apply once Discord has a valid effect instance (so they no longer crash your profile). Equip again from Decorations → Banner, wait a second for the product to load, then reopen your profile.
-
-### Profile loop-crashes with FakeProfileThemes (3y3 bio)
-Vencord's FakeProfileThemes stores colors as invisible text in your bio. VencordFreeBadges used to rebuild your profile object on every read, which made Discord refresh forever. Update + inject; that loop is fixed, and the theme colors still apply.
-
-### Profile crashes when I open it
-Usually caused by an incomplete profile effect. Update + inject, then:
-1. Decorations → Banner → **Remove**
-2. Restart Discord
-3. Re-equip the effect if you still want it
-
-### Vencord told me to delete the Discord folder and nothing came back
-Deleting `%LOCALAPPDATA%\Discord` wipes the install. Fix:
-
-1. Download Discord again from [discord.com/download](https://discord.com/download) and install it
-2. Let it finish updating once
-3. Fully close Discord
-4. Run `setup.bat inject`
-5. Open Discord → Vencord Settings → enable **VencordFreeBadges**
-
-Do **not** delete `%APPDATA%\discord` unless you want to wipe login/settings too.
-
-### Discord uses a lot of memory
-This plugin now:
-- Debounces profile refreshes
-- Stops registering every shop item into memory while browsing
-- Throttles the badge-hide DOM observer
-- Preloads fewer decoration images
-
-Discord itself is still heavy; the plugin should no longer pile on as much.
-
-## Usage
-
-| Tab | What it does |
+| Command | Use it when |
 |---|---|
-| **Username** | Custom `@username` |
-| **Badges** | Hide owned badges, add fake ones |
-| **Decorations** | Avatar / Banner (profile effect) / Nameplate |
-| **Joined** | Spoof Member Since date (`YYYY-MM-DD`) |
-| **Connections** | Override, hide, or add linked accounts |
-| **Credits** | About |
+| `setup.bat` | First install or Vencord update |
+| `setup.bat inject` | You edited the plugin |
+| `setup.bat patch` | A Discord update removed Vencord |
 
-**Reset** (gray, left) clears everything. **Close** (blue, right) closes the modal.
+## ❓ Problems?
 
-## Disclaimer
+- **No Vencord tab:** quit Discord, then run `setup.bat patch`.
+- **Build failed:** open an issue with the full error.
 
-Client-side only. Nothing is sent to Discord’s servers. Only you see the changes. Unofficial — see [Vencord custom plugins](https://docs.vencord.dev/installing/custom-plugins/).
+## 💜 Credits
 
----
-
-Created by V0idSoul.
+Maintained by **V0idSoul**. Based on the original work of [sp5](https://github.com/sp5-y/discord-larp-plugin).
