@@ -121,4 +121,4 @@ Client-side only. Nothing is sent to Discord’s servers. Only you see the chang
 
 ---
 
-Created by V0idSoul. Based on the original work of [sp5](https://github.com/sp5-y/discord-larp-plugin).
+Created by V0idSoul.
