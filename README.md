@@ -8,8 +8,9 @@
 ![Vencord](https://img.shields.io/badge/Vencord-userplugin-5865F2)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-green)
 
-<img src="./assets/prev.png" width="48%" alt="Plugin manager"> <img src="./assets/prev2.png" width="48%" alt="Profile preview">
-
+<img src="./assets/prev.png" width="48%" alt="Plugin manager"> 
+<img src="./assets/prev2.png" width="48%" alt="Badges preview">
+<img src="./assets/prev3.png" width="48%" alt="Member preview">
 </div>
 
 > [!IMPORTANT]
