@@ -4589,10 +4589,10 @@ function CreditsSection() {
                 VencordFreeBadges
             </Text>
             <Text size="sm" style={{ margin: "0 0 12px", color: "var(--text-muted)" }}>
-                Client-side profile vencordFreeBadges for Vencord
+                Client-side profile VencordFreeBadges for Vencord
             </Text>
             <a
-                href="https://github.com/sp5-y/discord-larp-plugin"
+                href="https://github.com/V0idSoulmc/VencordFreeBadges"
                 target="_blank"
                 rel="noreferrer noopener"
                 style={{
@@ -4603,10 +4603,10 @@ function CreditsSection() {
                 onMouseEnter={e => { e.currentTarget.style.textDecoration = "underline"; }}
                 onMouseLeave={e => { e.currentTarget.style.textDecoration = "none"; }}
             >
-                github.com/sp5-y/discord-larp-plugin
+                github.com/V0idSoulmc/VencordFreeBadges
             </a>
             <Text size="sm" style={{ margin: "12px 0 0", color: "var(--text-muted)", fontSize: 11 }}>
-                by V0idSoul, based on sp5 · Ctrl+B
+                by V0idSoul · Ctrl+B
             </Text>
         </div>
     );
