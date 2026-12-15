@@ -59,4 +59,4 @@ Screenshots are copied to your clipboard and saved in **Pictures**.
 
 ## 💜 Credits
 
-Maintained by **V0idSoul**. Based on the original work of [sp5](https://github.com/sp5-y/discord-larp-plugin).
+By **V0idSoul**. 
