@@ -37,10 +37,10 @@ async function share(button: HTMLButtonElement) {
     try {
         await new Promise(resolve => setTimeout(resolve, 150));
         await (VencordNative.pluginHelpers.VencordFreeBadges as any).captureProfile({ x, y, width, height });
-        showToast("Screenshot copied and saved in Pictures", "success");
+        showToast({ text: "Screenshot copied and saved in Pictures", variant: "success" });
     } catch (e) {
         console.error("vencordfreebadges: capture failed", e);
-        showToast(`Screenshot failed: ${String(e).slice(0, 120)}`, "failure");
+        showToast({ text: `Screenshot failed: ${String(e).slice(0, 120)}`, variant: "critical" });
     } finally {
         button.style.visibility = "visible";
         busy = false;

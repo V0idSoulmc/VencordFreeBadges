@@ -18,6 +18,8 @@ import {
 import type { BadgeEntry, VencordFreeBadgesCustomConnection, VencordFreeBadgesAvatarDecorationSetting, VencordFreeBadgesProfileEffectSetting, ShopAvatarDeco, ShopProfileEffect, VencordFreeBadgesNameplateSetting, ShopNameplate, UsernameSwapCtx, VencordFreeBadgesExportData } from "./types";
 import { BADGE_ASSETS_BASE, BADGE_ASSETS_FALLBACK, NITRO_TIERS, GIFTING_TIERS, FLAG_BADGE_IDS, unpatchFns, DISCORD_ICON_HASHES, HIDDEN_BADGE_STYLE_ID, TAB_ANIM_STYLE_ID, ModalTabs, DecorationSubTabs, DECORATION_BROWSE_LIMIT, COLLECTIBLE_TYPE_BUNDLE, SHOP_SEARCH_CACHE_MAX, SHOP_CACHE_VERSION, SHOP_PRODUCT_BATCH_SIZE, SHOP_ENRICH_CONCURRENCY, SHOP_PRELOAD_LIMIT, COLLECTIBLES_SHOP_CDN, COLLECTIBLES_ASSET_CDN, AVATAR_DECORATION_CDN, cardStyle, connectionRowStyle, sectionTitleStyle, MODAL_BODY_MAX_HEIGHT, BADGE_ALIAS_GROUPS } from "./constants";
 import { removeShareBar, showMyProfile } from "./share";
+import { t } from "./i18n";
+import { ToolsSection } from "./tools";
 
 let cachedOwnUserId = "";
 let cachedCustomJoinDate: Date | null = null;
@@ -3059,10 +3061,8 @@ function openBadgeManager() {
 }
 
 function handleKeyDown(e: KeyboardEvent) {
-    if (!settings.store.enabled) return;
-
     const key = e.key.toLowerCase();
-    if (key !== "b" || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (key !== ((settings.store as any).shortcut ?? "b") || !(e.ctrlKey || e.metaKey) || e.altKey) return;
 
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -4615,6 +4615,7 @@ function CreditsSection() {
 
 const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProps) {
     const [tab, setTab] = useState<number>(ModalTabs.Username);
+    const [, setToolsRevision] = useState(0);
     const [profileReady, setProfileReady] = useState(false);
 
     useEffect(() => {
@@ -4662,7 +4663,7 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
             size="xl"
             actions={[
                 {
-                    text: "Reset",
+                    text: t((settings.store as any).language, "reset"),
                     variant: "secondary",
                     onClick: () => {
                         if (!confirm("Reset all vencordFreeBadges settings? This clears your username, badges, decorations, and connections.")) return;
@@ -4671,7 +4672,7 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
                     },
                 },
                 {
-                    text: "Show My Profile",
+                    text: t((settings.store as any).language, "show"),
                     variant: "secondary",
                     onClick: () => {
                         props.onClose();
@@ -4679,7 +4680,7 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
                     },
                 },
                 {
-                    text: "Close",
+                    text: t((settings.store as any).language, "close"),
                     variant: "primary",
                     onClick: props.onClose,
                 },
@@ -4693,12 +4694,13 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
                     onItemSelect={setTab}
                     style={{ marginBottom: 12 }}
                 >
-                    <TabBar.Item id={ModalTabs.Username}>Username</TabBar.Item>
-                    <TabBar.Item id={ModalTabs.Badges}>Badges</TabBar.Item>
-                    <TabBar.Item id={ModalTabs.Decorations}>Decorations</TabBar.Item>
-                    <TabBar.Item id={ModalTabs.MemberSince}>Joined</TabBar.Item>
-                    <TabBar.Item id={ModalTabs.Connections}>Connections</TabBar.Item>
-                    <TabBar.Item id={ModalTabs.Credits}>Credits</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.Username}>{t((settings.store as any).language, "username")}</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.Badges}>{t((settings.store as any).language, "badges")}</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.Decorations}>{t((settings.store as any).language, "decorations")}</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.MemberSince}>{t((settings.store as any).language, "joined")}</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.Connections}>{t((settings.store as any).language, "connections")}</TabBar.Item>
+                    <TabBar.Item id={ModalTabs.Credits}>{t((settings.store as any).language, "credits")}</TabBar.Item>
+                    <TabBar.Item id={6}>{t((settings.store as any).language, "tools")}</TabBar.Item>
                 </TabBar>
 
                 {tab === ModalTabs.Connections ? (
@@ -4766,6 +4768,13 @@ const BadgeModal = ErrorBoundary.wrap(function BadgeModal(props: RenderModalProp
                             )}
 
                             {tab === ModalTabs.Credits && <CreditsSection />}
+                            {tab === 6 && (
+                                <ToolsSection
+                                    store={settings.store}
+                                    apply={applyVencordFreeBadgesExportData}
+                                    refresh={() => { setToolsRevision(n => n + 1); updateHiddenBadgeStyles(); triggerProfileRefresh(); }}
+                                />
+                            )}
                         </div>
                     </ScrollerThin>
                 )}

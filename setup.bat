@@ -32,7 +32,7 @@ echo.
 echo ============================================================
 echo   Done!
 echo ============================================================
-echo   Build: %VENCORD_DIR%\dist
+echo   Build: !VENCORD_DIR!\dist
 echo.
 if /I "%MODE%"=="rebuild" (
     echo   Rebuild only - Discord was NOT patched.
@@ -67,10 +67,10 @@ echo.
 echo ============================================================
 echo   VencordFreeBadges - Vencord auto setup
 echo ============================================================
-echo   Plugin:  %PLUGIN_SRC%
-echo   Vencord: %VENCORD_DIR%
+echo   Plugin:  !PLUGIN_SRC!
+echo   Vencord: !VENCORD_DIR!
 echo   Mode:    %MODE%
-if defined DISCORD_LOCATION (echo   Discord: %DISCORD_LOCATION%) else (echo   Discord branch: %DISCORD_BRANCH%)
+if defined DISCORD_LOCATION (echo   Discord: !DISCORD_LOCATION!) else (echo   Discord branch: %DISCORD_BRANCH%)
 echo ============================================================
 echo.
 
@@ -79,11 +79,11 @@ if /I "%MODE%"=="/?" goto :show_help
 if /I "%MODE%"=="-h" goto :show_help
 
 if not exist "%PLUGIN_SRC%" (
-    echo [ERROR] Plugin not found: %PLUGIN_SRC%
+    echo [ERROR] Plugin not found: !PLUGIN_SRC!
     goto :failed
 )
 if not exist "%PATCH_SCRIPT%" (
-    echo [ERROR] Patch script not found: %PATCH_SCRIPT%
+    echo [ERROR] Patch script not found: !PATCH_SCRIPT!
     goto :failed
 )
 
@@ -108,7 +108,7 @@ if /I not "%MODE%"=="rebuild" if /I not "%MODE%"=="inject" (
 
 if /I "%MODE%"=="inject" (
     if not exist "%VENCORD_DIR%\src" (
-        echo [ERROR] Vencord not found at %VENCORD_DIR%
+        echo [ERROR] Vencord not found at !VENCORD_DIR!
         echo         Run setup.bat once with no args first.
         goto :failed
     )
@@ -247,7 +247,7 @@ if exist "%VENCORD_DIR%\.git" (
     )
     popd
     if not "!ERR!"=="0" echo [WARN] git update failed, using existing copy
-    echo [OK] Vencord at %VENCORD_DIR%
+    echo [OK] Vencord at !VENCORD_DIR!
     exit /b 0
 )
 echo [..] cloning Vencord...
@@ -257,19 +257,19 @@ if errorlevel 1 (
     echo [ERROR] git clone failed
     exit /b 1
 )
-echo [OK] cloned to %VENCORD_DIR%
+echo [OK] cloned to !VENCORD_DIR!
 exit /b 0
 
 :install_plugin
 echo [..] copying plugin to src\userplugins\%PLUGIN_NAME%\
 if not exist "%VENCORD_DIR%\src" (
-    echo [ERROR] %VENCORD_DIR%\src missing
+    echo [ERROR] !VENCORD_DIR!\src missing
     exit /b 1
 )
 if not exist "%VENCORD_DIR%\src\userplugins" mkdir "%VENCORD_DIR%\src\userplugins"
 if not exist "%USERPLUGIN_DIR%" mkdir "%USERPLUGIN_DIR%"
 copy /Y "%ROOT%plugin\*.ts*" "%USERPLUGIN_DIR%\" >nul || exit /b 1
-echo [OK] %USERPLUGIN_DIR%\index.tsx
+echo [OK] !USERPLUGIN_DIR!\index.tsx
 exit /b 0
 
 :install_deps
@@ -306,7 +306,7 @@ if not exist "%VENCORD_DIR%\dist\patcher.js" (
     echo [ERROR] build finished but dist\patcher.js is missing
     exit /b 1
 )
-echo [OK] %VENCORD_DIR%\dist
+echo [OK] !VENCORD_DIR!\dist
 exit /b 0
 
 :patch_discord
